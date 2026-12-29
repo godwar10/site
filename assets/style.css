@@ -84,3 +84,7 @@ section, footer { border-top: 1px solid var(--line); margin-top: 32px; padding-t
   main { margin: 0; padding: 0; width: auto; }
   h2 { break-after: avoid; }
 }
+
+footer { flex-wrap: wrap; gap: 4px 20px; }
+footer p { flex-basis: 100%; margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+@media print { nav, footer, .directory-support { display: none; } }

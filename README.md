@@ -1,6 +1,6 @@
 # 应用隐私政策
 
-[应用目录](https://godwar10.github.io/site/) · [高高识字隐私政策](https://godwar10.github.io/site/privacy/gaogaoshizi/)
+[应用目录](https://godwar10.github.io/site/) · [高高识字隐私政策](https://godwar10.github.io/site/privacy/gaogaoshizi/) · [高高识字技术支持](https://godwar10.github.io/site/support/gaogaoshizi/)
 
 网站由 GitHub Pages 从 `main` 分支根目录发布。全部页面均为静态 HTML，无需构建。应用商店应使用对应应用的政策直达链接。
 
