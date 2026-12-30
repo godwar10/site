@@ -1,6 +1,23 @@
 # 应用隐私政策
 
-[应用目录](https://godwar10.github.io/site/) · [高高识字隐私政策](https://godwar10.github.io/site/privacy/gaogaoshizi/) · [高高识字技术支持](https://godwar10.github.io/site/support/gaogaoshizi/)
+[应用目录](https://godwar10.github.io/site/)
+
+## 高高识字
+
+- [高高识字隐私政策](https://godwar10.github.io/site/privacy/gaogaoshizi/)
+- [高高识字技术支持](https://godwar10.github.io/site/support/gaogaoshizi/)
+
+## 一键隐私打码
+
+- [一键隐私打码隐私政策](https://godwar10.github.io/site/privacy/privacy-blur/)
+
+## 素拍证件照
+
+- [素拍证件照隐私政策](https://godwar10.github.io/site/privacy/shotid/)
+- [素拍证件照用户协议](https://godwar10.github.io/site/terms/shotid/)
+- [素拍证件照技术支持](https://godwar10.github.io/site/support/shotid/)
+
+---
 
 网站由 GitHub Pages 从 `main` 分支根目录发布。全部页面均为静态 HTML，无需构建。应用商店应使用对应应用的政策直达链接。
 
