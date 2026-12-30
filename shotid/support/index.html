@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title data-lang="zh-Hans">技术支持 — 素拍证件照</title><title data-lang="zh-Hant">技術支援 — 素拍證件照</title><title data-lang="en">Support — ShotID</title>
+  <link rel="icon" href="../../assets/shotid.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.brand { font-weight: 600; color: var(--green); text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .92rem; }
+.nav a { text-decoration: none; }
+.nav a.current { color: var(--ink); font-weight: 600; }
+.langs { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.langs button { border: 0; background: transparent; padding: 5px 12px; font: inherit; font-size: .85rem; color: var(--muted); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 26px; }
+.card h1 { color: var(--green); font-size: 1.6rem; margin: 0 0 6px; line-height: 1.3; }
+.card h2 { font-size: 1.12rem; margin-top: 1.6em; }
+.card h3 { font-size: 1rem; margin: 1.1em 0 .3em; }
+.card p { margin: .6em 0; }
+.card ul { padding-left: 1.3em; margin: .5em 0; }
+.meta { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+.mail { display: inline-block; padding: 8px 14px; border-radius: 10px; background: #e6f3ea; font-weight: 600; text-decoration: none; }
+.footer { margin-top: 22px; color: var(--muted); font-size: .85rem; text-align: center; }
+[data-lang] { display: none; }
+@media (max-width: 480px) { .card { padding: 18px 16px 22px; } .card h1 { font-size: 1.4rem; } }
+</style>
+  <script>
+(function () {
+  var LANGS = ['zh-Hans', 'zh-Hant', 'en'];
+  function norm(l) {
+    if (!l) return null;
+    l = String(l);
+    if (LANGS.indexOf(l) >= 0) return l;
+    var x = l.toLowerCase();
+    if (/^zh/.test(x)) return (/hant|tw|hk|mo/.test(x)) ? 'zh-Hant' : 'zh-Hans';
+    if (/^en/.test(x)) return 'en';
+    return null;
+  }
+  function detect() {
+    var q = norm(new URLSearchParams(location.search).get('lang'));
+    if (q) return q;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) { var n = norm(list[i]); if (n) return n; }
+    return 'en';
+  }
+  var cur = detect();
+  function apply(lang, push) {
+    cur = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(function (el) { el.style.display = el.getAttribute('data-lang') === lang ? (el.tagName === 'NAV' ? 'flex' : 'block') : 'none'; });
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === lang ? 'true' : 'false'); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', base + '?lang=' + lang);
+    });
+    var t = document.querySelector('title[data-lang="' + lang + '"]');
+    if (t) document.title = t.textContent;
+    if (push && history.replaceState) {
+      var url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url.toString());
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set'), true); });
+    });
+    apply(cur, false);
+  });
+  apply(cur, false);
+})();
+</script>
+  <noscript><style>[data-lang] { display: block; } .langs { display: none; } [data-lang] + [data-lang] { margin-top: 1.5em; }</style></noscript>
+</head>
+<body id="top">
+<main>
+<div class="topbar">
+  <a class="brand" href="../../">全部应用</a>
+  <nav class="nav" data-lang="zh-Hans"><a href="../privacy/" data-keep-lang>隐私政策</a><a href="../terms/" data-keep-lang>用户协议</a><a href="./" data-keep-lang class="current">技术支持</a></nav><nav class="nav" data-lang="zh-Hant"><a href="../privacy/" data-keep-lang>隱私權政策</a><a href="../terms/" data-keep-lang>使用者條款</a><a href="./" data-keep-lang class="current">技術支援</a></nav><nav class="nav" data-lang="en"><a href="../privacy/" data-keep-lang>Privacy Policy</a><a href="../terms/" data-keep-lang>Terms of Use</a><a href="./" data-keep-lang class="current">Support</a></nav>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-set="zh-Hans" aria-pressed="false">简体中文</button><button type="button" data-set="zh-Hant" aria-pressed="false">繁體中文</button><button type="button" data-set="en" aria-pressed="false">English</button></div>
+</div>
+<article class="card" data-lang="zh-Hans"><h1>技术支持</h1><p class="meta">素拍证件照 · ShotID</p><h2>关于本应用</h2><p>「素拍证件照」（ShotID）帮你制作报名、求职和护照签证所需的照片。选好规格后，拍照或从相册选图，即可调整构图、换底色和排版。</p><h2>常见问题</h2><h3>照片会上传吗？</h3><p>不会。照片的裁剪、换底和人像检查都在设备上完成，应用不会自动上传照片。草稿保存在本机；你主动分享、另存或通过邮件发送的照片，由所选服务管理。</p><h3>智能拍摄和人像分析需要同意吗？</h3><p>需要。人像分析会另行征求同意，智能拍摄（自动拍摄）须由你主动开启。你可以在「我的」关闭人像分析；关闭后停止自动拍摄、自动构图、分割和人像检查，仍可浏览规格和单独压缩。</p><h3>购买有哪些方案？</h3><p>正式无水印导出可购买「单张解锁」或「永久解锁」，两种均为通过 App Store（StoreKit）处理的一次性购买，不自动续费。单张解锁绑定本机原记录的原图与目标规格，同一记录可再次导出；删除记录后，单张解锁无法恢复。价格以 App Store 显示为准。</p><h3>如何恢复购买？</h3><p>更换设备或重新安装后，请使用原购买时的 Apple 账户登录 App Store，在「我的」中选择「恢复购买」。恢复不收费，只恢复有效的永久解锁，不会恢复已使用的单张解锁、照片或草稿。若验证失败，可联网后重试，无需重新购买。</p><h3>如何保存照片？</h3><p>报名可选择「电子照」，打印可选择「排版照」；有文件大小限制时建议存到「文件」。独立压缩可免费保存。</p><h2>联系我们</h2><p>如有问题、建议或隐私相关请求，请发送邮件至：</p><p><a class="mail" href="mailto:1627724522@qq.com">1627724522@qq.com</a></p><p class="meta">点击邮箱写信，应用不会自动附上照片。请勿发送证件原件或密码。</p><h2>相关文档</h2><p><a href="../privacy/" data-keep-lang>隐私政策</a> · <a href="../terms/" data-keep-lang>用户协议</a></p></article>
+<article class="card" data-lang="zh-Hant"><h1>技術支援</h1><p class="meta">素拍證件照 · ShotID</p><h2>關於本應用</h2><p>「素拍證件照」（ShotID）幫你製作報名、求職和護照簽證所需的照片。選好規格後，拍照或從相簿選圖，即可調整構圖、換底色和排版。</p><h2>常見問題</h2><h3>照片會上傳嗎？</h3><p>不會。照片的裁剪、換底和人像檢查都在裝置上完成，應用不會自動上傳照片。草稿儲存在本機；你主動分享、另存或透過郵件傳送的照片，由所選服務管理。</p><h3>智慧拍攝和人像分析需要同意嗎？</h3><p>需要。人像分析會另行徵求同意，智慧拍攝（自動拍攝）須由你主動開啟。你可以在「我的」關閉人像分析；關閉後停止自動拍攝、自動構圖、分割和人像檢查，仍可瀏覽規格和單獨壓縮。</p><h3>購買有哪些方案？</h3><p>正式無水印匯出可購買「單張解鎖」或「永久解鎖」，兩種均為透過 App Store（StoreKit）處理的一次性購買，不自動續費。單張解鎖綁定本機原記錄的原圖與目標規格，同一記錄可再次匯出；刪除記錄後，單張解鎖無法恢復。價格以 App Store 顯示為準。</p><h3>如何恢復購買？</h3><p>更換裝置或重新安裝後，請使用原購買時的 Apple 帳戶登入 App Store，在「我的」中選擇「恢復購買」。恢復不收費，只恢復有效的永久解鎖，不會恢復已使用的單張解鎖、照片或草稿。若驗證失敗，可連網後重試，無需重新購買。</p><h3>如何儲存照片？</h3><p>報名可選擇「電子照」，列印可選擇「排版照」；有檔案大小限制時建議存到「檔案」。獨立壓縮可免費儲存。</p><h2>聯絡我們</h2><p>如有問題、建議或隱私相關請求，請傳送郵件至：</p><p><a class="mail" href="mailto:1627724522@qq.com">1627724522@qq.com</a></p><p class="meta">點擊郵箱寫信，應用不會自動附上照片。請勿傳送證件原件或密碼。</p><h2>相關文件</h2><p><a href="../privacy/" data-keep-lang>隱私權政策</a> · <a href="../terms/" data-keep-lang>使用者條款</a></p></article>
+<article class="card" data-lang="en"><h1>Support</h1><p class="meta">ShotID</p><h2>About this app</h2><p>ShotID helps you make photos for exams, jobs, passports, and visas. Choose a spec, take or pick a photo, then crop, recolor, and lay out a print sheet.</p><h2>Frequently asked questions</h2><h3>Are my photos uploaded?</h3><p>No. Cropping, background replacement, and portrait checks run on this device, and the app does not upload photos automatically. Drafts stay on your device. Copies you share, save, or email are managed by the destination service.</p><h3>Do smart capture and portrait analysis need my consent?</h3><p>Yes. Portrait analysis asks for your consent separately, and smart capture (auto capture) starts only after you turn it on. You can turn portrait analysis off in Profile. After it is off, auto capture, auto framing, segmentation, and portrait checks stop; browsing specs and standalone compression remain available.</p><h3>What purchase options are there?</h3><p>Watermark-free export can be unlocked with a single-photo unlock or a lifetime unlock. Both are one-time purchases processed by the App Store (StoreKit) and never renew automatically. A single-photo unlock is bound to the original photo and target spec of one local record, which can be exported again; deleting the record removes that unlock. Prices are shown by the App Store.</p><h3>How do I restore purchases?</h3><p>After changing devices or reinstalling, sign in to the App Store with the Apple account used for the original purchase and choose Restore Purchases in Profile. Restoring is free and restores only a valid lifetime unlock; it does not restore used single-photo unlocks, photos, or drafts. If verification fails, reconnect to the internet and try again; you do not need to buy again.</p><h3>How do I save photos?</h3><p>Use Electronic for applications and Print sheet for paper. Save to Files when a size limit applies. Standalone compression can be saved for free.</p><h2>Contact us</h2><p>For questions, feedback, or privacy requests, email:</p><p><a class="mail" href="mailto:1627724522@qq.com">1627724522@qq.com</a></p><p class="meta">Tapping the email address opens a draft. The app never attaches photos automatically. Do not send ID originals or passwords.</p><h2>Related documents</h2><p><a href="../privacy/" data-keep-lang>Privacy Policy</a> · <a href="../terms/" data-keep-lang>Terms of Use</a></p></article>
+<p class="footer" data-lang="zh-Hans">素拍证件照 · ShotID</p><p class="footer" data-lang="zh-Hant">素拍證件照 · ShotID</p><p class="footer" data-lang="en">ShotID</p>
+</main>
+</body>
+</html>
