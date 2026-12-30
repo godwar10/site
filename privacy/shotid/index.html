@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title data-lang="zh-Hans">隐私政策 — 素拍证件照</title><title data-lang="zh-Hant">隱私權政策 — 素拍證件照</title><title data-lang="en">Privacy Policy — ShotID</title>
+  <link rel="icon" href="../../assets/shotid.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.brand { font-weight: 600; color: var(--green); text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .92rem; }
+.nav a { text-decoration: none; }
+.nav a.current { color: var(--ink); font-weight: 600; }
+.langs { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.langs button { border: 0; background: transparent; padding: 5px 12px; font: inherit; font-size: .85rem; color: var(--muted); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 26px; }
+.card h1 { color: var(--green); font-size: 1.6rem; margin: 0 0 6px; line-height: 1.3; }
+.card h2 { font-size: 1.12rem; margin-top: 1.6em; }
+.card p { margin: .6em 0; }
+.card ul { padding-left: 1.3em; margin: .5em 0; }
+.meta { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+.footer { margin-top: 22px; color: var(--muted); font-size: .85rem; text-align: center; }
+[data-lang] { display: none; }
+@media (max-width: 480px) { .card { padding: 18px 16px 22px; } .card h1 { font-size: 1.4rem; } }
+</style>
+  <script>
+(function () {
+  var LANGS = ['zh-Hans', 'zh-Hant', 'en'];
+  function norm(l) {
+    if (!l) return null;
+    l = String(l);
+    if (LANGS.indexOf(l) >= 0) return l;
+    var x = l.toLowerCase();
+    if (/^zh/.test(x)) return (/hant|tw|hk|mo/.test(x)) ? 'zh-Hant' : 'zh-Hans';
+    if (/^en/.test(x)) return 'en';
+    return null;
+  }
+  function detect() {
+    var q = norm(new URLSearchParams(location.search).get('lang'));
+    if (q) return q;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) { var n = norm(list[i]); if (n) return n; }
+    return 'en';
+  }
+  var cur = detect();
+  function apply(lang, push) {
+    cur = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(function (el) { el.style.display = el.getAttribute('data-lang') === lang ? (el.tagName === 'NAV' ? 'flex' : 'block') : 'none'; });
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set') === lang ? 'true' : 'false'); });
+    document.querySelectorAll('a[data-keep-lang]').forEach(function (a) {
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', base + '?lang=' + lang);
+    });
+    var t = document.querySelector('title[data-lang="' + lang + '"]');
+    if (t) document.title = t.textContent;
+    if (push && history.replaceState) {
+      var url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url.toString());
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-set'), true); });
+    });
+    apply(cur, false);
+  });
+  apply(cur, false);
+})();
+</script>
+  <noscript><style>[data-lang] { display: block; } .langs { display: none; } [data-lang] + [data-lang] { margin-top: 1.5em; }</style></noscript>
+</head>
+<body id="top">
+<main>
+<div class="topbar">
+  <a class="brand" href="../../">全部应用</a>
+  <nav class="nav" data-lang="zh-Hans"><a href="./" data-keep-lang class="current">隐私政策</a><a href="../../terms/shotid/" data-keep-lang>用户协议</a><a href="../../support/shotid/" data-keep-lang>技术支持</a></nav><nav class="nav" data-lang="zh-Hant"><a href="./" data-keep-lang class="current">隱私權政策</a><a href="../../terms/shotid/" data-keep-lang>使用者條款</a><a href="../../support/shotid/" data-keep-lang>技術支援</a></nav><nav class="nav" data-lang="en"><a href="./" data-keep-lang class="current">Privacy Policy</a><a href="../../terms/shotid/" data-keep-lang>Terms of Use</a><a href="../../support/shotid/" data-keep-lang>Support</a></nav>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-set="zh-Hans" aria-pressed="false">简体中文</button><button type="button" data-set="zh-Hant" aria-pressed="false">繁體中文</button><button type="button" data-set="en" aria-pressed="false">English</button></div>
+</div>
+<article class="card" data-lang="zh-Hans"><h1>隐私政策</h1><p class="meta">素拍证件照 ShotID / 版本日期 2026 年 12 月 22 日 / 自本版本正式发布之日起生效</p><h2>1 服务提供者与适用范围</h2><p>素拍证件照（ShotID）由本应用在 App Store 产品页所列的开发者运营。下文的"我们"指该运营者。隐私咨询、投诉或权利请求请发至 <a href="mailto:1627724522@qq.com">1627724522@qq.com</a>。本政策涵盖 iOS 应用、本机照片制作、购买核验和邮件支持。你无需注册账号即可制作照片。</p><h2>2 照片与面部信息</h2><p>你拍摄或选中的照片可能含有面部等敏感信息。为辅助拍摄、对齐头肩、裁切、换底、按需修饰面部和检查照片，我们在设备上临时分析人脸位置、关键点及前景轮廓，并判断睁眼、视线与表情。预览帧不保存。照片泄露可能导致冒用或身份暴露，请仅使用获授权的照片。我们不识别身份、不比对人脸、不保存人脸特征向量，不用照片训练模型，也不向服务器或第三方 AI 发送照片。</p><h2>3 你的选择和设备权限</h2><p>拍摄时申请相机权限。人像分析另行征求同意，自动拍摄须主动开启。从系统选择器导入时，应用只获取你选中的图片。存到相册时申请添加照片的权限，你也可以存到「文件」。拒绝相机权限可改选相册。可在系统设置中调整权限，在「我的」关闭人像分析。拒绝或关闭分析后，停止自动拍摄、自动构图、分割和人像检查，仍可浏览规格和单独压缩。需要单独同意时，我们在分析前另行询问。</p><h2>4 本机记录和保存时间</h2><p>进入编辑后，原图副本、缩略图、规格、参数、状态、必要检查提示和时间保存在应用的私有目录，供继续编辑和再次导出，直至你删除记录或清除应用数据。照片目录设为排除设备备份。关闭编辑后释放面部关键点和中间图。分享、压缩及拼版的临时文件在操作结束或取消后清理，异常退出时下次启动清理。地区、相纸、语言及授权偏好保留到修改、重置或删除应用数据。</p><h2>5 购买与恢复</h2><p>Apple 负责结算与管理购买历史。应用通过 StoreKit 核验商品、交易标识、购买及撤销状态，在本机保存交付状态与任务关联，用于防止重复交付、恢复永久版和再次导出。我们不会取得你的支付卡号或 Apple 账户密码。删除记录时解除照片关联，只保留防重或处理未完成交易所需的最少信息，直至不再需要或你清除应用数据。</p><h2>6 邮件反馈与保留期限</h2><p>点击「意见反馈」只会打开写信界面。应用仅预填 <a href="mailto:1627724522@qq.com">1627724522@qq.com</a> 和主题，不自动附照片、日志、设备标识或交易凭证。点击发送后，我们会收到发件地址、收发时间、主题、正文和你主动添加的附件，用于排查、回复和处理投诉。请勿发送证件原件、密码或完整账单。普通反馈在问题办结后 30 日内从支持邮箱删除。依法需留存或处理争议时仅限必要范围，期限届满或争议结束后及时删除。</p><h2>7 外部服务与数据去向</h2><p>应用不含广告、跨应用追踪或第三方人脸分析服务，不出售你的信息。以下列出可能接触信息的服务。我们仅在提供服务所需、经你授权或依法要求时提供必要信息，并要求受托服务商按相同或等同标准保护信息。</p><h2>8 服务清单</h2><ul><li>Apple（App Store）处理购买、验证和恢复所需的账户及交易信息。</li><li>系统相册、文件服务和你选定的分享对象获取你主动输出的副本。系统可能从云端下载原片，或按你的设置同步已保存的成片。</li><li>发件邮件服务与腾讯 QQ 邮箱处理你发送的邮件及附件，用于传输、存储和回复。未发送的草稿由邮件应用管理。</li><li>访问外部政策、帮助或退款网页时，相关网站可能接收网络地址、浏览器信息和访问时间，以返回页面并保障安全。</li></ul><h2>9 地区与安全</h2><p>照片制作在你的设备完成。你主动使用的邮件、商店、云存储或分享服务可能在所在地以外处理数据，适用其各自规则。境外用户发送至 QQ 邮箱的反馈可能传至中国大陆。涉及我们依法须履行的跨境义务时，我们会先完成必要告知、保护措施并按要求取得单独同意。我们限制支持邮箱访问、保护本机文件、避免将人像写入日志。若发生安全事件，我们将立即采取补救措施，依法向主管部门报告并通知受影响的用户。</p><h2>10 管理、删除与撤回</h2><p>在「记录」查看、编辑或删除本机内容，导出可保留副本。「清理临时文件」不删除草稿。删除记录会使依附该记录的单张解锁无法再使用，已存到相册、文件或其他服务的副本请自行删除。关闭授权可停止后续处理，不影响撤回前合法进行的处理。无应用账号需要注销。</p><h2>11 权利请求与投诉</h2><p>你可向 <a href="mailto:1627724522@qq.com">1627724522@qq.com</a> 申请查阅、复制、更正、补充、删除、限制或拒绝处理，撤回同意，或依法请求转移信息。请尽量从原发件地址联系，说明请求和相关时间。我们只做必要的身份核实，在适用法定期限内答复，并说明无法满足请求的原因。你也可向有权机构投诉或依法寻求救济。我们无法远程访问仅存于你设备的照片。</p><h2>12 儿童个人信息专门规则</h2><p>未成年人应在监护人指导下使用。涉及不满十四周岁儿童或当地法律规定须监护人同意的情形，请由监护人阅读并同意后操作。儿童照片仅按前述方式在设备上处理，监护人可在本机删除、关闭分析或通过邮件行使权利。请勿通过邮件发送儿童照片。发现未经必要同意收到儿童信息时，我们会停止处理并及时删除，法律另有要求的除外。</p><h2>13 政策更新</h2><p>你可以在「我的 → 隐私政策」查阅当前版本。处理目的、种类、方式或保存期限等发生重大变化时，我们会在变更实施前显著提示，并依法重新征得同意。</p></article>
+<article class="card" data-lang="zh-Hant"><h1>隱私權政策</h1><p class="meta">素拍證件照 ShotID / 版本日期 2026 年 12 月 22 日 / 自本版本正式釋出之日起生效</p><h2>1 服務提供者與適用範圍</h2><p>素拍證件照（ShotID）由本應用在 App Store 產品頁所列的開發者運營。下文的"我們"指該運營者。隱私諮詢、投訴或權利請求請發至 <a href="mailto:1627724522@qq.com">1627724522@qq.com</a>。本政策涵蓋 iOS 應用、本機照片製作、購買核驗和郵件支援。你無需註冊帳號即可製作照片。</p><h2>2 照片與面部資訊</h2><p>你拍攝或選中的照片可能含有面部等敏感資訊。為輔助拍攝、對齊頭肩、裁切、換底、按需修飾臉部和檢查照片，我們在裝置上臨時分析人臉位置、關鍵點及前景輪廓，並判斷睜眼、視線與表情。預覽幀不儲存。照片洩露可能導致冒用或身份暴露，請僅使用獲授權的照片。我們不識別身份、不比對人臉、不儲存人臉特徵向量，不用照片訓練模型，也不向伺服器或第三方 AI 傳送照片。</p><h2>3 你的選擇和裝置權限</h2><p>拍攝時申請相機權限。人像分析另行徵求同意，自動拍攝須主動開啟。從系統選擇器匯入時，應用只獲取你選中的圖片。存到相簿時申請新增照片的權限，你也可以存到「檔案」。拒絕相機權限可改選相簿。可在系統設定中調整權限，在「我的」關閉人像分析。拒絕或關閉分析後，停止自動拍攝、自動構圖、分割和人像檢查，仍可瀏覽規格和單獨壓縮。需要單獨同意時，我們在分析前另行詢問。</p><h2>4 本機記錄和儲存時間</h2><p>進入編輯後，原圖副本、縮圖、規格、參數、狀態、必要檢查提示和時間儲存在應用的私有目錄，供繼續編輯和再次匯出，直至你刪除記錄或清除應用資料。照片目錄設為排除裝置備份。關閉編輯後釋放面部關鍵點和中間圖。分享、壓縮及拼版的臨時檔案在操作結束或取消後清理，異常退出時下次啟動清理。地區、相紙、語言及授權偏好保留到修改、重置或刪除應用資料。</p><h2>5 購買與恢復</h2><p>Apple 負責結算與管理購買歷史。應用透過 StoreKit 核驗商品、交易標識、購買及撤銷狀態，在本機儲存交付狀態與任務關聯，用於防止重複交付、恢復永久版和再次匯出。我們不會取得你的支付卡號或 Apple 帳戶密碼。刪除記錄時解除照片關聯，只保留防重或處理未完成交易所需的最少資訊，直至不再需要或你清除應用資料。</p><h2>6 郵件回饋與保留期限</h2><p>點選「意見回饋」只會開啟寫信介面。應用僅預填 <a href="mailto:1627724522@qq.com">1627724522@qq.com</a> 和主題，不自動附照片、日誌、裝置標識或交易憑證。點選傳送後，我們會收到發件地址、收發時間、主題、正文和你主動新增的附件，用於排查、回覆和處理投訴。請勿傳送證件原件、密碼或完整帳單。普通回饋在問題辦結後 30 日內從支援郵箱刪除。依法需留存或處理爭議時僅限必要範圍，期限屆滿或爭議結束後及時刪除。</p><h2>7 外部服務與資料去向</h2><p>應用不含廣告、跨應用追蹤或第三方人臉分析服務，不出售你的資訊。以下列出可能接觸資訊的服務。我們僅在提供服務所需、經你授權或依法要求時提供必要資訊，並要求受託服務商按相同或等同標準保護資訊。</p><h2>8 服務清單</h2><ul><li>Apple（App Store）處理購買、驗證和恢復所需的帳戶及交易資訊。</li><li>系統相簿、檔案服務和你選定的分享對象獲取你主動輸出的副本。系統可能從雲端下載原片，或按你的設定同步已儲存的成片。</li><li>發件郵件服務與騰訊 QQ 郵箱處理你傳送的郵件及附件，用於傳輸、儲存和回覆。未傳送的草稿由郵件應用管理。</li><li>訪問外部政策、幫助或退款網頁時，相關網站可能接收網路地址、瀏覽器資訊和訪問時間，以返回頁面並保障安全。</li></ul><h2>9 地區與安全</h2><p>照片製作在你的裝置完成。你主動使用的郵件、商店、雲端儲存或分享服務可能在所在地以外處理資料，適用其各自規則。境外使用者傳送至 QQ 郵箱的回饋可能傳至中國大陸。涉及我們依法須履行的跨境義務時，我們會先完成必要告知、保護措施並按要求取得單獨同意。我們限制支援郵箱訪問、保護本機檔案、避免將人像寫入日誌。若發生安全事件，我們將立即採取補救措施，依法向主管部門報告並通知受影響的使用者。</p><h2>10 管理、刪除與撤回</h2><p>在「記錄」檢視、編輯或刪除本機內容，匯出可保留副本。「清理臨時檔案」不刪除草稿。刪除記錄會使依附該記錄的單張解鎖無法再使用，已存到相簿、檔案或其他服務的副本請自行刪除。關閉授權可停止後續處理，不影響撤回前合法進行的處理。無應用帳號需要登出。</p><h2>11 權利請求與投訴</h2><p>你可向 <a href="mailto:1627724522@qq.com">1627724522@qq.com</a> 申請查閱、複製、更正、補充、刪除、限制或拒絕處理，撤回同意，或依法請求轉移資訊。請儘量從原發件地址聯絡，說明請求和相關時間。我們只做必要的身份核實，在適用法定期限內答覆，並說明無法滿足請求的原因。你也可向有權機構投訴或依法尋求救濟。我們無法遠端訪問僅存於你裝置的照片。</p><h2>12 兒童個人資訊專門規則</h2><p>未成年人應在監護人指導下使用。涉及不滿十四周歲兒童或當地法律規定須監護人同意的情形，請由監護人閱讀並同意後操作。兒童照片僅按前述方式在裝置上處理，監護人可在本機刪除、關閉分析或透過郵件行使權利。請勿透過郵件傳送兒童照片。發現未經必要同意收到兒童資訊時，我們會停止處理並及時刪除，法律另有要求的除外。</p><h2>13 政策更新</h2><p>你可以在「我的 → 隱私權政策」查閱當前版本。處理目的、種類、方式或儲存期限等發生重大變化時，我們會在變更實施前顯著提示，並依法重新徵得同意。</p></article>
+<article class="card" data-lang="en"><h1>Privacy Policy</h1><p class="meta">ShotID / Version date 22 December 2026 / Effective on official release of this version</p><h2>1 Provider and scope</h2><p>ShotID is operated by the developer listed on the App Store product page. Privacy questions go to <a href="mailto:1627724522@qq.com">1627724522@qq.com</a>. This policy covers the iOS app, on-device photo making, purchase verification, and email support. No account is required.</p><h2>2 Photos and facial information</h2><p>Photos may contain faces and other sensitive information. To assist capture, align, crop, replace backgrounds, optionally retouch faces, and check photos, the app temporarily analyzes face position, landmarks, and foreground contours on device, including whether eyes are open and where the person is looking. Preview frames are never saved. Use only photos you are authorized to process. We do not identify people, match faces, store face embeddings, train models, or send photos to a server or third-party AI.</p><h2>3 Choices and permissions</h2><p>Camera access is requested when you shoot. Portrait analysis is asked separately, and auto-capture starts only after you turn it on. The system picker returns only the photo you select. Add-to-Photos permission is requested only when saving to the library; Files is also available. You can turn portrait analysis off in Profile. After refusal or turning analysis off, auto-capture, auto framing, segmentation, and portrait checks stop. Browsing specs and standalone compression remain available.</p><h2>4 On-device records</h2><p>After editing starts, a private copy of the source, thumbnail, spec, parameters, status, and timestamps stay in the app sandbox until you delete the record. The photo directory is excluded from device backup. Landmarks and intermediate images are released when the editor closes.</p><h2>5 Purchases</h2><p>Apple handles payment history. The app verifies products, transaction IDs, and revocation with StoreKit and stores delivery state locally to prevent duplicate fulfillment. We never receive card numbers or Apple ID passwords.</p><h2>6 Email feedback</h2><p>Feedback opens a mail draft with only the support address and subject. Photos, logs, device IDs, and receipts are not attached automatically. Ordinary mail is deleted within 30 days after the case is closed, unless law requires a longer hold.</p><h2>7 External services</h2><p>The app has no ads, cross-app tracking, or third-party face analysis, and does not sell personal information.</p><h2>8 Service list</h2><p>Apple processes purchase verification. Photos, Files, and share targets receive copies you export. Your mail provider and Tencent QQ Mail handle messages you send. External policy pages may receive network metadata.</p><h2>9 Regions and security</h2><p>Photo making stays on device. Mail you send to the QQ inbox may be processed in mainland China. We limit mailbox access, protect local files, and keep portraits out of logs.</p><h2>10 Manage, delete, withdraw</h2><p>Use Records to view, edit, or delete local content. Clearing temporary files does not delete drafts. Deleting a record ends the single-photo unlock bound to it. There is no app account to close.</p><h2>11 Rights requests</h2><p>Email <a href="mailto:1627724522@qq.com">1627724522@qq.com</a> to request access, correction, deletion, restriction, or withdrawal. We cannot remotely access photos that exist only on your device.</p><h2>12 Children</h2><p>Minors should use the app with a guardian. If a child under 14, or local law, requires guardian consent, the guardian should read these rules first. Do not email children's photos.</p><h2>13 Updates</h2><p>The current policy is available in Profile → Privacy Policy. Material changes will be highlighted before they take effect.</p></article>
+<p class="footer" data-lang="zh-Hans">素拍证件照 · ShotID</p><p class="footer" data-lang="zh-Hant">素拍證件照 · ShotID</p><p class="footer" data-lang="en">ShotID</p>
+</main>
+</body>
+</html>
